@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuarios</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+    <h1>Lista de Usuarios Registrados</h1>
+    
+    {% if usuarios %}
+        <table style="margin: 0 auto; border-collapse: collapse; width: 80%;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th style="border: 1px solid #ddd; padding: 12px;">Nombre</th>
+                    <th style="border: 1px solid #ddd; padding: 12px;">Apellido</th>
+                    <th style="border: 1px solid #ddd; padding: 12px;">Email</th>
+                    <th style="border: 1px solid #ddd; padding: 12px;">Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{{ usuario[0] }}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{{ usuario[1] }}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{{ usuario[2] }}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{{ usuario[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay usuarios registrados.</p>
+    {% endif %}
+    
+    <p style="margin-top: 30px;">
+        <a href="{{ url_for('home') }}" style="color: #007bff; text-decoration: none;">← Volver al inicio</a>
+    </p>
+</body>
+</html>
